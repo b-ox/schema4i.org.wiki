@@ -1,0 +1,1 @@
+# About Schema.org enumerations
