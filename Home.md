@@ -1,3 +1,4 @@
 # Table Of Contents
 
-1. [How do I adapt Schema.org enumerations](adapt-schema-enumerations)
+## How to model Schema4i.org
+1. [Adapt Schema.org enumerations](adapt-schema-enumerations)
