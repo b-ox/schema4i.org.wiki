@@ -4,6 +4,8 @@ In the Schema.org vocabulary, each entry in an enumeration has a globally unique
 
 For example, the `gender` of a `Person` in Schema.org is defined as a multitype whose field value can be a text value or an entry from an enumeration. Accordingly, the data types `Text` and `GenderType` were defined there as permissible data types. `GenderType` in turn defines the enumeration and contains the allowed values `Male` and `Female`. 
 
+## How to adapt them for S4i
+
 If we want to adopt this enumeration according to Schema4i.org, the enumeration itself does not have to be adopted. Instead, the data type in Schema4i is to be defined as `@vocab` and add an additional field-specific `@context` pointing to Schema.org as the vocabulary to use, as in the following example:
 
 ### Sample
