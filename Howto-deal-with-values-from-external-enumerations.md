@@ -51,6 +51,9 @@ In the following example you can see that the `TermCode` value represents the me
   "@context": [
     "http://schema4i.org/Building.jsonld",
     "http://schema4i.org/Place.jsonld",
+    "http://schema4i.org/PropertyValue.jsonld",
+    "http://schema4i.org/DefinedTerm.jsonld",
+    "http://schema4i.org/DefinedTermSet.jsonld",
     "http://schema4i.org/Thing.jsonld"
   ],
   "@type": "Building",
@@ -59,7 +62,9 @@ In the following example you can see that the `TermCode` value represents the me
     "Reference": {
       "@type": "DefinedTerm",
       "TermCode": "Commercial",
-      "InDefinedTermSet": "http://schema4i.org/EnumBuildingUseCode"
+      "InDefinedTermSet": {
+        "@type": "DefinedTermSet",
+        "@id": "http://schema4i.org/EnumBuildingUseCode"
     },
     "Value": 50,
     "UnitCode": "P1"
