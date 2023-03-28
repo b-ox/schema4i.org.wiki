@@ -4,11 +4,11 @@ In many cases it makes sense to use meanings from other vocabularies. That's why
 
 ## How to use values of third-party vocabularies or standards
 
-The `Reference` attribute is part of `Thing`. This means that this attribute is available in all types that derive from `Thing`. So you can add a reference to any object. This is used, for example, to record an object's identifier from a third party. 
+The basic principle to adopt lists and values from other vocabs or standard is using `Reference`. The `Reference` attribute is part of `Thing`. This means that this attribute is available in all types that derive from `Thing`. So you can add a reference to any object. This is used, for example, to record an object's identifier from a third party. 
 
-In some cases, Schema4i.org deliberately allows the data type `DefinedTerm` and thus allows values to be entered in the `TermCode` attribute. The `InDefinedTermSet` attribute must then specify the list from which this value originates. The `DefinedTermSet` object used there then contains the `@id` attribute, which contains the unique meaning of the list. The value is typically a URL containing the provider's domain and a path that references the list. In Linked Data / JSON-LD the `@id` should also be requestable, although this is not a hard requirement. If the URL can be called, the meaning described in HTML is usually returned. As said, that doesn't have to be the case. It is important that the URL reflects the unique meaning of the list.
+In some cases, Schema4i.org deliberately allows the data type `DefinedTerm` and thus allows values to be entered in the `TermCode` attribute. The `InDefinedTermSet` attribute must then specify the list from which this value originates. The `DefinedTermSet` object used there then contains the `@id` attribute, which contains the unique meaning of the list. The value is typically a URL containing the provider's domain and a path that references the list. In Linked Data / JSON-LD the `@id` should also be requestable, although this is not a hard requirement. If the URL can be called, the meaning described in HTML is usually returned. As said, that doesn't have to be the case. It is important that the URL reflects the unique meaning and a unique identifier of the list. 
 
-### Example: Usage in Defect of a Building
+### Example: Using Reference in Defect of a Building
 
 In this example you can see that the value from `TermCode` comes from the `DefinedTermSet` with the `@id` and value `http://www.bipro.net/namespace/datenTypen#ST_Mangelart`. This means that the meaning is specified in an external standard. This is an example of a URL that is not accessible. Only the meaning is clearly defined via the URL. In this case, the URL corresponds to the XML namespace of the XML schema `bipro-datentypen.xsd` and the SimpleType `ST_Mangelart` defined there.
 
@@ -20,7 +20,13 @@ In this example you can see that the value from `TermCode` comes from the `Defin
     "http://schema4i.org/Defect.jsonld",
     "http://schema4i.org/DefinedTerm.jsonld",
     "http://schema4i.org/DefinedTermSet.jsonld",
-    "http://schema4i.org/Thing.jsonld"
+    "http://schema4i.org/Thing.jsonld",
+    {
+      "InDefinedTermSet": {
+        "@id": "http://schema.org/inDefinedTermSet",
+        "@type": "DefinedTermSet"
+      }
+    }
   ],
   "@type": "Building",
   "Defect": {
@@ -38,7 +44,13 @@ In this example you can see that the value from `TermCode` comes from the `Defin
 }
 ```
 
-### Example: The CurrentUse of a Building
+**Important**   
+Please note that in the `@context` the `InDefinedTermSet` attribute has been typed with the meaning of `http://schema.org/inDefinedTermSet`. This is necessary because unlike in Schema.org in S4i the `InDefinedTermSet` attribute is a so-called multitype and can optionally have the data type according to `http://schema.org/URL` and `http://schema4i.org/DefinedTermSet`. For this reason, the declarations are first loaded via URL and later redefined, because the `@type` is not defined in the declaration of `DefinedTerm` at `http://schema4i.org/DefinedTerm.jsonld`. 
+
+However, according to the documentation at [http://schema4i.org/DefinedTerm](http://schema4i.org/DefinedTerm), `InDefinedTermSet` can be of type `URL` or `DefinedTermSet`. In order for the JSON-LD parser to recognize the data type correctly, we have to decalre the type. Therefore an object must be added in the context that declares the data type used in the concrete instance. In our samples we only use `DefinedTermSet` instead of simply using the URL, because it's more Linked Data than just using the Schema.org URL type. On the other way it's not wrong to use the meaning identifier directly as value of `InDefinedTermSet`.
+
+
+### Example: Using Reference in CurrentUse of a Building
 
 In other (rare) cases it can happen that S4i uses this principle of referencing itself. This is necessary, for example, if a certain complexity has to be mapped, as in the following example. 
 
@@ -72,11 +84,11 @@ In the following example you can see that the `TermCode` value represents the me
 }
 ```
 
-### Example: Order with identifier and two references
+### Example: Using Reference as external identifier for an Order
 
 There's another use case. You can provide an `Order` object for example with an `Identifier` that corresponds to its own order number and also use a `Reference` to transport the number of the order in a third-party system. Since you can fill each attribute with a value or an array of values in JSON-LD, multiple references can also be mapped at the same time.
 
-In the following example you can see that two `TermCode`s come from different "lists" from different providers as a reference. This shows that orders are nothing more than a list of order objects whose entries have a unique value, the `TermCode`. In this way you can clearly reference any type of list such as customer lists, contract lists, damage lists, etc. via Reference and record the respective transaction numbers.
+In the following example you can see that two `TermCode`s come from different "lists" from different providers as a reference. This shows that orders are nothing more than a list of order objects whose entries have a unique value, the `TermCode`. In this way you can clearly reference any type of list such as customer lists, contract lists, damage lists, etc. via `Reference` and record the respective transaction numbers.
 
 ```json
 {
