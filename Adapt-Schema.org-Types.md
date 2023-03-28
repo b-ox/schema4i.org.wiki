@@ -58,13 +58,6 @@ To make a type from Schema.org available to Schema4i.org, you need to write a de
                 "@type": "s4i:PostalAddress"
             },
             ...
-            "Gender": {
-                "@id": "schema:gender",
-                "@type": "@vocab",
-                "@context": {
-                    "@vocab": "schema:"
-                }
-            }
         }
     },
     "playground": [{
@@ -79,8 +72,6 @@ To make a type from Schema.org available to Schema4i.org, you need to write a de
             "@type": "Person",
             ...
             "Address": {},
-            ...
-            "Gender": "Male",
             ...
         },
         "context": {}
