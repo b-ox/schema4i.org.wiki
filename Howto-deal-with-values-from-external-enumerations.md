@@ -1,6 +1,8 @@
 ## About other vocabularies
 
-In many cases it makes sense to use meanings from other vocabularies. That's why Schema4i.org makes extensive use of Schema.org and others like RESO. But it is not always necessary to adopt all external lists and their permissible values in the Schema4i.org vocabulary, for example. When it comes to Linked Data, it is precisely about linking data to one another in order to enable computer programs to navigate and obtain more information. S4i therefore provides a basic way of transporting such references to a different vocabulary or a third standard in JSON-LD documents.
+In many cases it makes sense to use meanings from other vocabularies. That's why Schema4i.org makes extensive use of Schema.org and others like RESO. But it is not always necessary or possible to adopt all external lists and their permissible values in the Schema4i.org vocabulary, for example. When it comes to Linked Data, it is precisely about linking data to one another in order to enable computer programs to navigate and obtain more information. S4i therefore provides a basic way of transporting such references to a different vocabulary or a third standard in JSON-LD documents.
+
+Although we want to include as many data definitions as possible in the S4i, we cannot achieve completeness. For example, this is always required where it is almost impossible to generate a complete list of values that is valid for all use cases. Therefore a referencing mechanism was developed in S4i in order to include external lists and their values in a correct manner. This is relevant, for example, if value lists from the real estate standard RESO or the insurance standards like BiPRO or from company-specific lists are to be used.
 
 ## How to use values of third-party vocabularies or standards
 
@@ -34,6 +36,7 @@ In this example you can see that the value from `TermCode` comes from the `Defin
     "Reference": {
       "@type": "DefinedTerm",
         "TermCode": "03",
+        "Name": "Dach",
         "InDefinedTermSet": {
           "@type": "DefinedTermSet",
           "@id": "http://www.bipro.bet/namespace/datentypen#ST_Mangelart"
@@ -49,6 +52,7 @@ Please note that in the `@context` the `InDefinedTermSet` attribute has been typ
 
 However, according to the documentation at [http://schema4i.org/DefinedTerm](http://schema4i.org/DefinedTerm), `InDefinedTermSet` can be of type `URL` or `DefinedTermSet`. In order for the JSON-LD parser to recognize the data type correctly, we have to decalre the type. Therefore an object must be added in the context that declares the data type used in the concrete instance. In our samples we only use `DefinedTermSet` instead of simply using the URL, because it's more Linked Data than just using the Schema.org URL type. On the other way it's not wrong to use the meaning identifier directly as value of `InDefinedTermSet`.
 
+Please also make sure that you always transfer the meaning of the key in natural language in the attribute `Name` of an instance in which you use `Reference`. This makes it easier for a client to represent the key in a user interface if it has not implemented the referenced standard itself. In this case the client cannot translate the key technically, but show the meaning of the key using the value of `Name`.
 
 ### Example: Using Reference in CurrentUse of a Building
 
@@ -74,6 +78,7 @@ In the following example you can see that the `TermCode` value represents the me
     "Reference": {
       "@type": "DefinedTerm",
       "TermCode": "Commercial",
+      "Name": "gewerblich",
       "InDefinedTermSet": {
         "@type": "DefinedTermSet",
         "@id": "http://schema4i.org/EnumBuildingUseCode"
@@ -102,6 +107,7 @@ In the following example you can see that two `TermCode`s come from different "l
   "Reference": [{
     "@type": "DefinedTerm",
     "TermCode": "P14712",
+    "Name": "Antragsnummer P14712",
     "InDefinedTermSet": {
       "@type": "DefinedTermSet",
       "@id": "http://www.provider1.name/orders"
@@ -109,6 +115,7 @@ In the following example you can see that two `TermCode`s come from different "l
   }, {
     "@type": "DefinedTerm",
     "TermCode": "P24713",
+    "Name": "Antragsnummer P24713",
     "InDefinedTermSet": {
       "@type": "DefinedTermSet",
       "@id": "http://www.provider2.name/orders"
